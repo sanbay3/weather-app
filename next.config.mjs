@@ -1,6 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  /* config options here */
+  output: "export", // Cloudflare Pages 向けに静的ファイルとして書き出す
   turbopack: {
     rules: {
       "*.css": {
