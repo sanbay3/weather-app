@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- 背景: アプリと同じ空色のグラデーション（角丸の正方形） -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#38bdf8" />
+      <stop offset="1" stop-color="#0284c7" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#sky)" />
+
+  <!-- 太陽（右上）: 小さく表示されても形が分かるよう、光線は太めの線で4本+斜め4本 -->
+  <g stroke="#fbbf24" stroke-width="4" stroke-linecap="round">
+    <line x1="40" y1="8" x2="40" y2="13" />
+    <line x1="54" y1="22" x2="59" y2="22" />
+    <line x1="50" y1="12" x2="53" y2="9" />
+    <line x1="30" y1="12" x2="27" y2="9" />
+    <line x1="50" y1="32" x2="53" y2="35" />
+  </g>
+  <circle cx="40" cy="22" r="9" fill="#fbbf24" />
+
+  <!-- 雲（手前・左下）: 円を3つ重ねて、下を角丸の長方形でならす -->
+  <g fill="#ffffff">
+    <circle cx="22" cy="38" r="10" />
+    <circle cx="35" cy="35" r="12" />
+    <circle cx="45" cy="42" r="8" />
+    <rect x="12" y="38" width="41" height="12" rx="6" />
+  </g>
+</svg>
