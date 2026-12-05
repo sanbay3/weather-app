@@ -129,7 +129,10 @@ function WeatherView({ weather }) {
           </div>
           <div className="rounded-2xl bg-sky-50 py-3">
             <p className="text-slate-500">風速</p>
-            <p className="text-lg font-semibold">{current.windSpeed} m/s</p>
+            {/* toFixed(1) で小数第1位までに丸める（3.41 → "3.4"） */}
+            <p className="text-lg font-semibold">
+              {current.windSpeed.toFixed(1)} m/s
+            </p>
           </div>
         </div>
       </section>
