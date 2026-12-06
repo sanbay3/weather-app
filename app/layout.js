@@ -1,13 +1,11 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import { Noto_Sans_JP } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+// next/font/google は、ビルド時にフォントをダウンロードして自分のサイトから配信してくれる
+// （表示のたびに Google のサーバーへ取りに行かないので速く、安定する）
+// subsets に "japanese" は指定できないが、日本語の文字も自動で分割読み込みされる
+const notoSansJP = Noto_Sans_JP({
+  variable: "--font-noto-sans-jp", // CSS変数としてフォント名を受け取る（globals.cssで使う）
   subsets: ["latin"],
 });
 
@@ -18,10 +16,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html
-      lang="ja"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
+    <html lang="ja" className={`${notoSansJP.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );
