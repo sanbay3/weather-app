@@ -7,6 +7,7 @@ import {
   getWeather,
   describeWeather,
   formatDate,
+  formatUpdatedAt,
   ERROR_NOT_FOUND,
 } from "@/lib/weather";
 
@@ -135,6 +136,9 @@ function WeatherView({ weather }) {
             </p>
           </div>
         </div>
+        <p className="mt-4 text-xs text-slate-500">
+          {formatUpdatedAt(current.time)} 時点（現地時刻）
+        </p>
       </section>
 
       <section className="grid grid-cols-3 gap-3">
@@ -152,6 +156,11 @@ function WeatherView({ weather }) {
                 <span className="text-rose-500">{Math.round(day.max)}°</span>
                 {" / "}
                 <span className="text-sky-600">{Math.round(day.min)}°</span>
+              </p>
+              {/* ?? は「左が null / undefined なら右を使う」演算子。データがない日は「-」 */}
+              <p className="mt-1 text-xs text-sky-700">
+                ☔ {day.rainChance ?? "-"}
+                {day.rainChance != null && "%"}
               </p>
             </div>
           );
