@@ -1,27 +1,11 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   /* Tailwind の標準フォント（font-sans）を Noto Sans JP に差し替える */
   --font-sans: var(--font-noto-sans-jp), sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* 背景色・文字色は page.js の Tailwind クラスで指定しているので、ここではフォントだけ設定する */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  /* 以前はここで Arial に上書きしていたため、読み込んだフォントが使われていなかった */
   font-family: var(--font-sans);
 }
