@@ -58,6 +58,8 @@ export default function Home() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="都市名（例: 札幌）"
             aria-label="都市名"
+            // スマホのキーボードの決定キーを「検索」表示にする
+            enterKeyHint="search"
             className="min-w-0 flex-1 rounded-full bg-white/80 px-5 py-3 shadow-inner outline-none ring-sky-500 placeholder:text-slate-400 focus:ring-2"
           />
           <button
