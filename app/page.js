@@ -112,7 +112,7 @@ export default function Home() {
 // 天気の表示部分（現在の天気＋3日間予報）
 function WeatherView({ weather }) {
   const { city, current, daily } = weather;
-  const now = describeWeather(current.weatherCode);
+  const now = describeWeather(current.weatherCode, current.isDay);
 
   return (
     <div className="space-y-4">
